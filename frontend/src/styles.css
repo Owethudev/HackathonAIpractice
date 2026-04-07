@@ -1,3 +1,9 @@
+.root{
+  --bg:#f6f7fb;
+  --card:#fff;
+  --muted:#6b7280;
+  --accent:#1f2937;
+}
 :root{
   --bg:#f6f7fb;
   --card:#fff;
@@ -5,9 +11,12 @@
   --accent:#1f2937;
 }
 *{box-sizing:border-box}
-body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0}
-.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px}
-.card{width:840px;max-width:96%;background:var(--card);border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(17,24,39,0.08)}
+body{font-family:Poppins, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;position:relative;overflow:hidden}
+.floating{position:absolute;inset:0;pointer-events:none;z-index:0}
+.floating .fl{position:absolute;color:#000;font-weight:700;transform-origin:center;white-space:pre;transition:transform 3.5s ease-in-out, opacity 2.5s ease-in-out}
+
+.card{width:840px;max-width:96%;background:var(--card);border-radius:12px;padding:28px;box-shadow:0 6px 20px rgba(17,24,39,0.08);position:relative;z-index:1}
 .brand{margin:0 0 12px 0;font-weight:600}
 .form textarea{width:100%;min-height:140px;padding:12px;border:1px solid #e6e9ef;border-radius:8px;resize:vertical}
 .label{display:block;margin:14px 0 6px;color:var(--muted);font-size:14px}
@@ -20,8 +29,17 @@ body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Rob
 .answer{color:var(--muted);font-size:14px;margin-top:6px}
 .explain{padding:10px;border-radius:8px;background:#fbfdff;border:1px solid #eef2ff;margin-bottom:8px}
 .mini{margin-top:8px;padding:6px 8px;border-radius:6px;border:0;background:#eef2ff;cursor:pointer}
+.fileLabel{display:flex;align-items:center;gap:12px}
+.fileInput{display:none}
+.fileBtn{background:linear-gradient(180deg,#fff,#f3f4f6);border:1px solid #e6e9ef;padding:8px 12px;border-radius:8px;color:var(--accent);cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(17,24,39,0.04);transition:transform .14s ease,box-shadow .14s ease}
+.fileBtn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(17,24,39,0.06)}
+.fileName{color:var(--muted);font-size:13px;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cards{display:flex;flex-wrap:wrap;gap:8px}
 .cardItem{background:#111827;color:#fff;padding:10px;border-radius:8px;min-width:160px}
 .term{font-weight:600}
 .def{font-size:13px;margin-top:6px;color:#e6eef8}
 .error{color:#b91c1c}
+
+/* Floating letter positions and subtle animations */
+/* Removed fixed-position rules in favor of randomized inline styles set by the component */
+
